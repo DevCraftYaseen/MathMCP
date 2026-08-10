@@ -3,7 +3,6 @@ from fastmcp import FastMCP
 # Create the FastMCP server instance
 mcp = FastMCP("Math Operations Server")
 
-
 @mcp.tool()
 def add(a: float, b: float) -> str:
     """Add two numbers together.
@@ -68,6 +67,27 @@ def divide(a: float, b: float) -> str:
     
     result = a / b
     return f"{a} ÷ {b} = {result}"
+
+
+@mcp.tool()
+def modulus(a: float, b: float) -> str:
+    """Calculate the remainder when first number is divided by second number.
+    
+    Args:
+        a: Dividend
+        b: Divisor (cannot be zero)
+    
+    Returns:
+        The remainder of a divided by b
+    
+    Raises:
+        ValueError: If b is zero
+    """
+    if b == 0:
+        raise ValueError("Cannot perform modulus with zero divisor")
+    
+    result = a % b
+    return f"{a} % {b} = {result}"
 
 if __name__ == "__main__":
     mcp.run()
