@@ -1,4 +1,4 @@
-# Math MCP Server
+# Math MCP Server - Updated
 
 A clean and simple Model Context Protocol (MCP) server built with FastMCP that provides four fundamental mathematical operations as tools.
 
